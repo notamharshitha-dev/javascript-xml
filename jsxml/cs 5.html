@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        #d{
+            display: flex;
+            flex-wrap: wrap;
+        }
+        #d1{
+            border: 1px solid;
+            padding: 10px;
+            margin: 10px;
+            width: 300px;
+            height: 300px;
+            
+        }
+        #outer{
+            display: flex;
+          border: 1px solid;
+          margin: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"> </div>
+    <script type="text/babel">
+        var ar=[{
+            "Name":"Harshitha",
+            "gender":"Female",
+            "age":17
+        },
+        {
+            "Name":"Hari priya",
+            "gender":"Female",
+            "age":16
+        },
+        {
+            "Name":"Tharon ahithay",
+            "gender":"male",
+            "age":9
+        }
+    ];
+        var jsx1= <div id="d" > {
+           ar.map((a)=>{
+            return <div id="outer"> 
+                <div id="d1" style={a.gender=="male"?{backgroundColor:"lightblue"}:{backgroundColor:"lightpink"}} >
+                <h1>Name:{a.Name} </h1>
+                <h3> Gender:{a.gender} </h3>
+                <i>Age:{a.age} </i>
+                </div>
+                <div> <h1> { a.gender=="Female" && ( <h1>&#128103;</h1> ) } </h1>
+                 <h1> { a.gender=="male" && ( <h1>&#128102;</h1> ) } </h1> </div>
+                 </div>
+                 
+           })
+        } </div>
+        ReactDOM.render(jsx1,document.getElementById("root"))
+    </script>
+</body>
+</html>

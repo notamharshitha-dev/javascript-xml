@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root">  </div>
+    <script type="text/babel">
+        var person =[{
+            
+        } ]
+        function add(){
+            var fn=document.getElementById("name").value;
+           // console.log(fn)
+            var ln=document.getElementById("ln").value;
+            var a=document.getElementById("age").value;
+            person.push({"firstname":fn,
+            "lastname":ln,
+            "age":a})
+            ui()
+        }
+        function del(i){
+            person.splice(i,1);
+            ui()
+            }
+        function  ui(){
+            var jsx1= <div> 
+            <input type="text" id="name" placeholder="Enter the first Name" /><br/><br/>
+            <input type="text"  id="ln" placeholder="Enert the lastname" /><br/><br/>
+            <input type="text" id="age" placeholder="Enter the age" /><br/><br/>
+            <button onClick={()=>{add()}} >Add</button>
+            <table border="2">
+                <thead>
+                    <tr>
+                        <th>FirstName</th>
+                        <th>LastName</th>
+                        <th>Age</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {
+                        person.map((a,i)=>{
+                            return <tr>
+                                <td> {a.firstname} </td>
+                                <td> {a.lastname} </td>
+                                <td> {a.age} </td>
+                                <td><button onClick={()=>{del(i)}}> Delete</button> </td>
+                                </tr>
+                        })
+                    }
+                </tbody>
+            </table>
+            </div>
+        ReactDOM.render(jsx1,document.getElementById("root"))
+        }
+        ui()
+    </script>
+</body>
+</html>

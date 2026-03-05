@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        .cardOuter{
+            display: flex;
+            flex-wrap: wrap;
+           gap: 20px;
+        }
+        .card{
+            list-style: none;
+            background: linear-gradient(to right,red,rgb(232, 138, 138));
+            width: 150px;
+            text-align: center;
+            padding: 20px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+         const users = [
+            { id: 1, name: "Alice", active: 'true' },
+            { id: 2, name: "Bob", active: 'false' },
+            { id: 3, name: "Charlie", active: 'true' },
+            { id: 4, name: "Harshitha", active: 'true' }
+            ];
+        var u = <ul class="cardOuter">
+            {
+            users.map(function(a){
+                return <li class="card">
+                    <h1>Id:{a.id}</h1>
+                     <h2>Name:{a.name}</h2>
+                      <h3>Active:{a.active}</h3>
+                    </li>
+            })
+        }
+            </ul>
+        ReactDOM.render(u,document.getElementById('root'))
+    </script>
+</body>
+</html>

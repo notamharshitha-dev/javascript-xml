@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        var l=0
+        var d=0
+        function like(){
+            l++;
+            ui()
+        }
+        function dislike(){
+            d++;
+            ui()
+        }
+       function ui() {
+         var jsx1=  <div>
+            <button onClick={()=>{like()}} >Likes </button> <h1> {l} </h1>
+            <button onClick={()=>{dislike()}} >Dislikes</button> <h1>{d} </h1>
+            </div> 
+            ReactDOM.render(jsx1,document.getElementById("root"))
+       }
+       ui()
+    </script>
+</body>
+</html>

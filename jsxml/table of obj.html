@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        var ar=[
+            {
+            Firstname:"Harshitha",
+            Lastname:"Notam",
+            Age:17
+           },  
+            {
+            Firstname:"Haripriya",
+            Lastname:"Notam",
+            Age:16
+           },
+            {
+            Firstname:"Tharon",
+            Lastname:"Notam",
+            Age:9
+           }
+        
+
+    ]
+    var jsx1=<table border="2">
+        <thead>
+            <tr>
+                <th>FirstName</th>
+                <th>Lastname</th>
+                <th>Age</th>
+            </tr>
+        </thead>
+         <tbody> {
+        ar.map((a)=>{
+            return <tr>
+                <td>{a.Firstname} </td>
+                <td>{a.Lastname} </td>
+                <td>{a.Age} </td>
+            
+                </tr>
+        })
+    } </tbody>
+        </table>
+    ReactDOM.render(jsx1,document.getElementById("root"))
+    </script>
+</body>
+</html>

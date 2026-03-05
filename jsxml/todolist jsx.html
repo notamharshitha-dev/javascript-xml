@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        var ar=["goto kedarnath","Shopping"]
+        function add(){
+            var inp=document.getElementById("i").value;
+            ar.push(inp);
+            ui()
+        }
+        function del(i){
+            ar.splice(i,1);
+            ui()
+        }
+        function ui(){
+            var jsx1= <div>
+                <input type="text" id="i"/>
+                <button onClick={()=>{add()}} >Add todo</button>
+                <ul>{
+            ar.map((a,i)=>{
+                return <li>{a} <button onClick={()=>{del(i)}} >Delete</button> </li>
+            })
+        }
+        </ul>
+                </div>
+             ReactDOM.render(jsx1,document.getElementById("root")) 
+        }
+        ui()
+        
+        
+            
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>    
+    <script type="text/babel">
+        var s;
+        function f(e){
+            s=e.target.value;
+            console.log(s)
+            ui()
+        }
+        function ui(){
+            var jsx1= <div>
+                <input type="radio" value="https://i.pinimg.com/736x/2a/4e/8d/2a4e8dab6791ed643d5180bc72167f6d.jpg" name="gender" onClick={(e)=>{f(e)}} />Male
+                <input type="radio" value="https://cdn.pixabay.com/photo/2014/04/02/14/10/female-306407_640.png" name="gender" onClick={(e)=>{f(e)}} />Female
+                <img src={s} alt="Technical error"/>
+                </div>
+            ReactDOM.render(jsx1,document.getElementById("root"))
+        }
+        ui()
+    </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+         body{
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        #d1{
+            background-color: black;
+            height: 250px;
+            position: sticky;
+            top: 0px;
+            left: 0px;
+            padding: 1%;
+            text-align: center;
+            }
+        #d1 h1{
+            color: white;
+        }
+        #d1 p{
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        function Jsx1(){
+            return (
+                /* <div id="d1">
+            <h1>Present your business in a 
+                whole new way
+            </h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur, repellendus. Quia labore quaerat omnis voluptatem a, ipsum culpa iusto beatae harum! Perspiciatis, porro earum facere nam voluptates provident adipisci vero?</p>
+            <button style="background-color: lightskyblue;padding: 8px;">Get startted </button>
+            <button style="padding: 8px;">Learn more</button>
+        </div>*/
+       <div><h1 style={{textAlign:"center",height:"200px",backgroundColor:"gray"}}>header</h1></div>
+            )
+        }
+        function Jsx2(){
+            return (
+       <h1 style={{textAlign:"center",height:"500px"}}>hero</h1>
+            )
+        }
+        function Jsx3(){
+            return (
+       <h1 style={{textAlign:"center"}}>footer</h1>
+            )
+        }
+        var md= <div>
+            <Jsx1></Jsx1>
+            <Jsx2></Jsx2>
+            <Jsx3></Jsx3>
+            </div>
+        ReactDOM.render(md,document.getElementById("root"))
+    </script>
+</body>
+</html>

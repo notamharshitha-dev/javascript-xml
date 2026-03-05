@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        .even{
+            color: greenyellow;
+        }
+        .odd{
+            color: chocolate;
+        }
+    </style>
+</head>
+<body>  
+    <h1 id="head"></h1>  
+    <div id="root"></div>
+    <script type="text/babel">
+      var p=+prompt("Enter a Number");
+      //using js
+      /*if(p%2!=0){
+        document.getElementById('head').innerText="Odd"
+      }else{
+        document.getElementById('head').innerText="Even"
+      }*/
+
+    //using jsx
+    //var jsx1= <h1>{p%2==0?"even":"Odd"}</h1>
+    //var jsx1= <div>{p%2==0? <h1 style={{color:"green"}} >Even</h1> : <h1 style={{color:"red"}} >Odd</h1> }</div>
+    //var jsx1=<h1 style={p%2==0?{color:"Green",fontFamily:"arial"}:{color:"red"}} >{p%2==0?"Even":"Odd"}</h1>
+    var jsx1= <div>{p%2==0? <h1 class="even" >Even</h1> : <h1 class="odd" >Odd</h1> }</div>
+    ReactDOM.render(jsx1,document.getElementById("root"))
+    </script>
+</body>
+</html>

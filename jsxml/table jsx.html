@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+         const users = [
+            { id: 1, name: "Alice", active: 'true' },
+            { id: 2, name: "Bob", active: 'false' },
+            { id: 3, name: "Charlie", active: 'true' },
+            { id: 4, name: "Harshitha", active: 'true' }
+            ];
+        var tab=
+        <table border='2' >
+        <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Active</th>
+                    </tr>
+            </thead>
+            <tbody>                
+                {
+                    users.map(function(a){
+                      return  <tr>
+                            <td>{a.id}</td>
+                            <td>{a.name}</td>
+                            <td>{a.active}</td>
+                        </tr>
+                    })
+                }
+          
+         
+            </tbody>
+    </table>
+           
+            ReactDOM.render(tab,document.getElementById('root'))
+    </script>
+</body>
+</html>

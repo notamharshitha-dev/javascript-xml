@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root" ></div>
+     <div id="root2" ></div>
+     <div id="root3" ></div>
+     <div id="root4"></div>
+    <script type="text/babel"> 
+        var name="harshitha"   
+        var h=<h1 style={{color:"red",backgroundColor:"green"}}>Hello {name} {10+20+30}</h1>
+        ReactDOM.render(h,document.getElementById('root'))
+        var u=<ul style={{color:"green",backgroundColor:"lightBlue",fontFamily:"arial"}}><li>harshitha</li>
+            <li>haripriya</li>
+            <li>Tharon adithya</li>
+            <li>boddu jyothsnavi</li>
+            </ul>
+        ReactDOM.render(u,document.getElementById("root2"))
+        var arr=["harshitha","haripriya","tharon Adithya"];
+        var a=<ul>{
+            arr.map(function(s){
+                return <li>{s}</li>
+            })
+        }
+            </ul>
+            ReactDOM.render(a,document.getElementById("root3"))
+            const users = [
+            { id: 1, name: "Alice", active: 'true' },
+            { id: 2, name: "Bob", active: 'false' },
+            { id: 3, name: "Charlie", active: 'true' },
+            { id: 4, name: "Harshitha", active: 'true' }
+            ];
+            var d=<ul>{
+                users.map(function(m){
+                    return <li>
+                        <h1> {m.id} </h1>
+                        <h2>{m.name}</h2>
+                        <h3>{m.active}</h3>
+                    
+                        </li>
+                })
+            }
+                </ul>
+                ReactDOM.render(d,document.getElementById("root4"))
+    </script>
+</body>
+</html>

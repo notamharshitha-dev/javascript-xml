@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+         <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+       #u{
+        display: flex;
+        flex-wrap: wrap;
+       }
+       #card{
+        list-style: none;
+        padding: 20px;
+        margin: 20px;
+        background-color: cadetblue;
+        width: 150px;
+        height: 200px;
+        border-radius: 20px;
+       }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const users = [
+  { id: 1, name: "Liam Johnson", gender: "male" },
+  { id: 3, name: "Emma Smith", gender: "female" },
+  { id: 2, name: "Noah Williams", gender: "male" },
+  { id: 5, name: "Olivia Brown", gender: "female" },
+  { id: 4, name: "Oliver Jones", gender: "male" },
+  { id: 6, name: "Ava Garcia", gender: "female" },
+  { id: 7, name: "Elijah Miller", gender: "male" },
+  { id: 8, name: "Sophia Davis", gender: "female" },
+  { id: 9, name: "James Rodriguez", gender: "male" },
+  { id: 10, name: "Isabella Martinez", gender: "female" }
+];
+
+
+function tab(){
+    var jsx1= <table border="2" >
+    <thead>
+        <tr>
+            <th onClick={()=>{s("id")}} >Id</th>
+            <th onClick={()=>{s("name")}} >Name</th>
+            <th onClick={()=>{s("gender")}} >Gender</th>
+        </tr>
+    </thead>
+    <tbody>
+        {
+           users.map((a)=>{
+                return <tr style={a.gender=="male"?{backgroundColor:"lightblue"}:{backgroundColor:"lightpink"}} >
+                    <td>{a.id} </td>
+                    <td> {a.name} </td>
+                    <td> {a.gender} </td>
+                    {a.gender=="male" && <td>&#128102;</td>}
+                    {a.gender == "female"  && <td>&#128103;</td>}
+                    </tr>
+           })
+        }
+    </tbody>
+    </table>
+        ReactDOM.render(jsx1,document.getElementById('root'))
+}
+tab()
+function s(a){
+            users.sort((p,q)=>{
+            //console.log("Helo")
+            if(p[a] > q[a]){
+                return 1;
+            }else{
+                return -1
+            }
+        })
+        tab()
+    }
+
+
+   
+    
+    </script>
+</body>
+</html>

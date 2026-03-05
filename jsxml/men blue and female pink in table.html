@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel" >
+        var names=[{
+            "firstname":"Harshitha",
+            "Lastname":"Notam",
+            "Age":17,
+            "Gender":"Female"
+            },
+            {
+            "firstname":"Haripriya",
+            "Lastname":"Notam",
+            "Age":16,
+            "Gender":"Female"
+            },
+            {
+            "firstname":"Tharon Adithya",
+            "Lastname":"Notam",
+            "Age":9,
+            "Gender":"Male"
+            }
+        ]
+        var jsx1= <table border="2">
+                <tbody>{
+                    names.map((a)=>{
+                        return <tr style={ a.Gender=="Female"? {backgroundColor:"lightpink"}:{backgroundColor:"lightBlue"}} >
+                            <td>{a.firstname} </td>
+                            <td> {a.Lastname} </td>
+                            <td> {a.Age} </td>
+                            <td> {a.Gender} </td>
+                            </tr>
+                    })
+                }
+                </tbody>
+            </table>
+            ReactDOM.render(jsx1,document.getElementById("root"))
+    </script>
+</body>
+</html>

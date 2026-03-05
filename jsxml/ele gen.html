@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+    .hero{
+        display: flex;
+        flex-wrap: wrap;
+        
+    }
+    li{
+        text-align: center;
+        width: 100px;
+        list-style: none;
+        background-color: aqua;
+        padding: 20px;
+        margin: 20px;
+        border-radius: 20px;
+    }
+</style>
+</head>
+<body>
+    <div id="root"></div>
+    <script >
+     /* var students=["Harshitha","Haripriya","Tharon Adithya"];
+      var u=<ul>{
+        students.map(function(s){
+            return <li>{s}</li>
+        })
+      }
+        </ul>
+        ReactDOM.render(u,document.getElementById('root'))*/
+       /* const users = [
+            { id: 1, name: "Alice", active: 'true' },
+            { id: 2, name: "Bob", active: 'false' },
+            { id: 3, name: "Charlie", active: 'true' },
+            { id: 4, name: "Harshitha", active: 'true' }
+            ];
+        var p= <ul class="hero">{
+            users.map(function(u){
+               /* return <li>
+                    <h1> {u.id} </h1>
+                    <h2> {u.name} </h2>
+                    <h3> {u.active} </h3>
+                </li>
+                return (
+                    <li>
+                        <h1> {u.id} </h1>
+                        <h2> {u.name} </h2>
+                        <h3> {u.active} </h3>
+                        </li>
+                )
+            })
+        }
+            </ul>
+        ReactDOM.render(p,document.getElementById('root'))*/
+        var ele=React.createElement("h1",{style:{color:"red",backgroundColor:"blue",fontFamily:"arial"}},"Hello harshitha");
+        ReactDOM.render(ele,document.getElementById("root"))
+
+    </script>
+</body>
+</html>

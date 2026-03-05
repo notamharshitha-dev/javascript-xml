@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        function fun(ev){
+            console.log(ev.clientX)
+            console.log(ev.clientY)
+        }
+        var jsx1= <div onClick={(ev)=>{fun(ev)}}  style={{border:"2px solid",height:"200px"}} > Click here to see objects in console </div>
+        ReactDOM.render(jsx1,document.getElementById("root"))
+    </script>
+</body>
+</html>
